@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Highness Birthday Card</title>
+
+<!-- ✅ FIXED font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle, #2d0050, #000);
+  font-family:'Cormorant Garamond', serif;
+  overflow:hidden;
+}
+
+/* Glitter */
+.glitter {
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.sparkle {
+  position:absolute;
+  color:gold;
+  animation:float 6s linear infinite;
+}
+@keyframes float {
+  from { transform:translateY(100vh); opacity:0; }
+  30% { opacity:1; }
+  to { transform:translateY(-20vh); opacity:0; }
+}
+
+/* Scene */
+.scene {
+  perspective:1200px;
+  width:340px;
+  height:480px;
+  cursor:pointer;
+}
+
+/* Card */
+.card {
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:1s;
+  transform-origin:left;
+}
+
+.card.open {
+  transform: rotateY(-160deg);
+}
+
+/* FRONT */
+.front {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(#220040,#000);
+  color:gold;
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  backface-visibility:hidden;
+  z-index:2;
+}
+
+.front h1 {
+  font-family:'Playfair Display';
+}
+
+.front small {
+  opacity:0.6;
+  margin-top:10px;
+}
+
+/* INSIDE */
+.inside {
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  background:#fff8e8;
+  transform:rotateY(180deg);
+  border-radius:15px;
+}
+
+/* LEFT PAGE */
+.left {
+  width:50%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#f7e8c5;
+}
+
+.photo {
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid gold;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.crown {
+  font-size:24px;
+  animation:bob 2s infinite;
+}
+@keyframes bob {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+/* RIGHT PAGE */
+.right {
+  width:50%;
+  padding:15px;
+  text-align:center;
+}
+
+.title {
+  font-family:'Playfair Display';
+  color:#c8a600;
+  font-size:18px;
+}
+
+.message {
+  margin-top:10px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.hearts {
+  margin-top:10px;
+  color:red;
+}
+
+/* Floating crowns */
+.crown-float {
+  position:absolute;
+  font-size:16px;
+  color:gold;
+  animation:rise 6s linear infinite;
+}
+@keyframes rise {
+  from { transform:translateY(80px); opacity:0; }
+  to { transform:translateY(-100px); opacity:1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Glitter -->
+<div class="glitter" id="glitter"></div>
+
+<div class="scene" onclick="openCard()">
+  <div class="card" id="card">
+
+    <!-- ✅ FRONT COVER -->
+    <div class="front">
+      <h1>Her Highness</h1>
+      <div>✦ ✦ ✦ ✦ ✦ ✦</div>
+      <small>Click to open 👑</small>
+    </div>
+
+    <!-- ✅ INSIDE -->
+    <div class="inside">
+
+      <!-- LEFT -->
+      <div class="left">
+        <div class="crown">👑</div>
+
+        <div class="photo">
+          <img src="image.png">
+        </div>
+
+        <small>Her Highness 👑</small>
+
+        <div class="crown-float" style="left:20%">👑</div>
+        <div class="crown-float" style="left:60%;animation-delay:2s">👑</div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <div class="title">HER HIGHNESS ✦ ✦ ✦ ✦ ✦ ✦</div>
+
+        <div class="message">
+          Happy Birthday, Your Highness!<br><br>
+          May this new season crown you with success, love, and every heart's desire.<br><br>
+          May peace walk beside you always, and achievement bow at your feet.
+        </div>
+
+        <div class="message">
+          You reign supreme —<br>
+          in work, in life,<br>
+          and always in our hearts.
+        </div>
+
+        <div class="hearts">♥ ♥ ♥</div>
+
+        <small>With all the love in the queendom ✦</small>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openCard(){
+  document.getElementById("card").classList.toggle("open");
+}
+
+/* Glitter */
+const g = document.getElementById("glitter");
+for(let i=0;i<25;i++){
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.innerHTML="✦";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*5+"s";
+  g.appendChild(s);
+}
+</script>
+
+</body>
+</html>
